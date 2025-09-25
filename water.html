@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कृषिShakti | Agriculture Water Quality Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-image {
+            background-image: url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1974&auto=format&fit=crop');
+            /* background-size: cover; */
+            /* background-position: center; */
+        /* } */ 
+        .lgo{
+            height: 100px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                     <a href="#" class="flex items-center space-x-2">
+                        <!-- <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg> -->
+                        <img src="lgo-ss.png" alt="" class="lgo">
+                        <!-- <span class="text-2xl font-bold text-gray-800">कृषिShakti</span> -->
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">About</a>
+                    <a href="#advice" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Advice</a>
+                    <!-- Services Dropdown -->
+                    <div class="relative">
+                        <button id="desktop-dropdown-button" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium flex items-center">
+                            <span>Services</span>
+                            <svg class="ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="desktop-dropdown-menu" class="dropdown-menu absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 transform scale-95 origin-top-right hidden">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="cure.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Cure Appointment</a>
+                                <a href="soil.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Soil Check</a>
+                                <a href="water.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Water Type</a>
+                                <a href="weather.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Weather Prediction</a>
+                                <a href="aqi.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">AQI Levels</a>
+                                <a href="pom.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Price of Material</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Contact Us</a>
+                </div>
+
+                <!-- Hamburger Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed. -->
+                        <svg id="hamburger-open" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <!-- Icon when menu is open. -->
+                        <svg id="hamburger-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    <!-- Background Image Container -->
+    <div class="fixed inset-0 bg-image filter blur-sm z-0"></div>
+    
+    <!-- Main Content -->
+    <div class="relative min-h-screen flex items-center justify-center p-4 z-10">
+        <div class="w-full max-w-lg bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 space-y-6">
+            
+            <!-- Header Section -->
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-green-800">Agri-Water Checker</h1>
+                <p class="text-gray-600 mt-2">Enter an Indian state to check if its water is suitable for crop irrigation.</p>
+            </div>
+
+            <!-- Input Section -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input type="text" id="stateInput" placeholder="E.g., Delhi" class="flex-grow w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300">
+                <button id="checkButton" class="w-full sm:w-auto bg-green-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-300 shadow-md">
+                    Check Quality
+                </button>
+            </div>
+
+            <!-- Result Display Section -->
+            <div id="result" class="pt-6 text-center">
+                <!-- Messages will be displayed here -->
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- DATA SIMULATION ---
+        // In a real application, this data would come from a server or a more robust source.
+        // For this example, we are simulating the content of "water_india.csv".
+        // Potability: 1 = Safe for crops, 0 = Not safe for crops.
+        const waterData = [
+            { "State": "Andhra Pradesh", "Potability": 0 },
+            { "State": "Arunachal Pradesh", "Potability": 1 },
+            { "State": "Assam", "Potability": 1 },
+            { "State": "Bihar", "Potability": 0 },
+            { "State": "Chhattisgarh", "Potability": 1 },
+            { "State": "Delhi", "Potability": 0 },
+            { "State": "Goa", "Potability": 1 },
+            { "State": "Gujarat", "Potability": 0 },
+            { "State": "Haryana", "Potability": 0 },
+            { "State": "Himachal Pradesh", "Potability": 1 },
+            { "State": "Jammu and Kashmir", "Potability": 1 },
+            { "State": "Jharkhand", "Potability": 1 },
+            { "State": "Karnataka", "Potability": 0 },
+            { "State": "Kerala", "Potability": 1 },
+            { "State": "Madhya Pradesh", "Potability": 1 },
+            { "State": "Maharashtra", "Potability": 0 },
+            { "State": "Manipur", "Potability": 1 },
+            { "State": "Meghalaya", "Potability": 1 },
+            { "State": "Mizoram", "Potability": 1 },
+            { "State": "Nagaland", "Potability": 1 },
+            { "State": "Odisha", "Potability": 1 },
+            { "State": "Punjab", "Potability": 0 },
+            { "State": "Rajasthan", "Potability": 0 },
+            { "State": "Sikkim", "Potability": 1 },
+            { "State": "Tamil Nadu", "Potability": 0 },
+            { "State": "Telangana", "Potability": 0 },
+            { "State": "Tripura", "Potability": 1 },
+            { "State": "Uttar Pradesh", "Potability": 0 },
+            { "State": "Uttarakhand", "Potability": 1 },
+            { "State": "West Bengal", "Potability": 1 }
+        ];
+
+        const stateInput = document.getElementById('stateInput');
+        const checkButton = document.getElementById('checkButton');
+        const resultDiv = document.getElementById('result');
+
+        // Function to format user input to Title Case for better matching
+        function toTitleCase(str) {
+            return str.replace(/\w\S*/g, function(txt) {
+                return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+            });
+        }
+
+        function checkWaterQuality() {
+            const userInput = stateInput.value.trim();
+            if (!userInput) {
+                resultDiv.innerHTML = `<p class="text-lg font-medium text-yellow-700">Please enter a state name.</p>`;
+                return;
+            }
+
+            const formattedState = toTitleCase(userInput);
+            const stateData = waterData.find(entry => entry.State === formattedState);
+            
+            // Clear previous results
+            resultDiv.innerHTML = '';
+
+            // Loading spinner effect
+            const spinner = document.createElement('div');
+            spinner.className = 'animate-spin rounded-full h-8 w-8 border-b-2 border-green-700 mx-auto';
+            resultDiv.appendChild(spinner);
+
+            setTimeout(() => {
+                resultDiv.innerHTML = ''; // Clear spinner
+                if (stateData) {
+                    if (stateData.Potability === 1) {
+                        resultDiv.innerHTML = `
+                            <div class="p-4 rounded-lg bg-green-100 border border-green-300">
+                                <h3 class="text-2xl font-bold text-green-800">SAFE</h3>
+                                <p class="text-gray-700 mt-1">The water quality in <strong>${stateData.State}</strong> is considered suitable for crop growth based on our data.</p>
+                            </div>
+                        `;
+                    } else {
+                        resultDiv.innerHTML = `
+                            <div class="p-4 rounded-lg bg-red-100 border border-red-300">
+                                <h3 class="text-2xl font-bold text-red-800">NOT SAFE</h3>
+                                <p class="text-gray-700 mt-1">The water quality in <strong>${stateData.State}</strong> may not be suitable for crops. Further testing is recommended.</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="p-4 rounded-lg bg-yellow-100 border border-yellow-300">
+                            <h3 class="text-2xl font-bold text-yellow-800">NOT FOUND</h3>
+                            <p class="text-gray-700 mt-1">Sorry, we couldn't find any data for "<strong>${userInput}</strong>". Please check the spelling.</p>
+                        </div>
+                    `;
+                }
+            }, 500); // Simulate a quick search
+        }
+
+        checkButton.addEventListener('click', checkWaterQuality);
+
+        // Allow pressing Enter to trigger the check
+        stateInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                checkButton.click();
+            }
+        });
+    </script>
+</body>
+</html>
+

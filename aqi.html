@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कृषिShakti AQI Checker - India</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a nice, clean font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Applying a new, darker agricultural background image with a stronger overlay */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Custom styles for the AQI display */
+        .aqi-card {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-left-color: #FBBF24; /* Amber 400 */
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Style for the dropdown */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23CBD5E0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 0.8em;
+            padding-right: 2.5rem;
+        }
+        .lgo{
+            height: 100px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                     <a href="#" class="flex items-center space-x-2">
+                        <!-- <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg> -->
+                        <img src="lgo-ss.png" alt="" class="lgo">
+                        <!-- <span class="text-2xl font-bold text-gray-800">कृषिShakti</span> -->
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">About</a>
+                    <a href="#advice" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Advice</a>
+                    <!-- Services Dropdown -->
+                    <div class="relative">
+                        <button id="desktop-dropdown-button" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium flex items-center">
+                            <span>Services</span>
+                            <svg class="ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="desktop-dropdown-menu" class="dropdown-menu absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 transform scale-95 origin-top-right hidden">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="cure.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Cure Appointment</a>
+                                <a href="soil.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Soil Check</a>
+                                <a href="water.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Water Type</a>
+                                <a href="weather.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Weather Prediction</a>
+                                <a href="aqi.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">AQI Levels</a>
+                                <a href="pom.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Price of Material</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Contact Us</a>
+                </div>
+
+                <!-- Hamburger Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed. -->
+                        <svg id="hamburger-open" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <!-- Icon when menu is open. -->
+                        <svg id="hamburger-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <div class="w-full max-w-2xl mx-auto">
+        <div class="bg-black/60 aqi-card rounded-2xl shadow-2xl p-6 md:p-10 text-center">
+            
+            <!-- Header Section -->
+            <header class="mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-amber-400">HarvestAir AQI - India</h1>
+                <p class="text-gray-300 mt-2">Get sample air quality data for Indian states.</p>
+            </header>
+            
+            <!-- State Selector Form -->
+            <div id="state-selector-form" class="space-y-4 mb-8">
+                <select id="state-select" class="w-full p-3 bg-gray-800/60 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
+                    <option value="">Select a State / Union Territory</option>
+                </select>
+                <button type="button" id="get-aqi-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+                    Check Air Quality
+                </button>
+            </div>
+
+            <!-- AQI Result Display Section -->
+            <div id="aqi-result" class="hidden">
+                <h2 id="location-name" class="text-2xl font-semibold text-gray-200 mb-4"></h2>
+                
+                <!-- Main AQI Value -->
+                <div class="mb-6">
+                    <p class="text-lg text-gray-400">Air Quality Index</p>
+                    <div id="aqi-value" class="text-7xl font-bold my-2"></div>
+                    <div id="aqi-level" class="text-2xl font-medium px-4 py-1 rounded-full inline-block"></div>
+                </div>
+
+                <!-- Pollutant Details -->
+                <div class="bg-gray-800/50 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-300">Pollutant Levels (μg/m³)</h3>
+                    <div id="pollutant-details" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-sm">
+                        <!-- Pollutant data will be injected here by JavaScript -->
+                    </div>
+                </div>
+                 <!-- <p class="text-xs text-gray-500 mt-4">This is sample data for demonstration purposes.</p> -->
+            </div>
+            
+            <!-- Loading and Message Display -->
+            <div id="message-display" class="mt-4 text-gray-300">
+                <p>Please select a state to begin.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const getAqiBtn = document.getElementById('get-aqi-btn');
+        const aqiResultDiv = document.getElementById('aqi-result');
+        const messageDisplay = document.getElementById('message-display');
+        const stateSelect = document.getElementById('state-select');
+
+        let statesData = [];
+
+        // Load states from data when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStates();
+        });
+
+        function loadStates() {
+            // State data is embedded directly to avoid fetch errors and API calls.
+            const csvData = `State,Latitude,Longitude
+Andhra Pradesh,15.9129,79.7400
+Arunachal Pradesh,28.2180,94.7278
+Assam,26.2006,92.9376
+Bihar,25.0961,85.3131
+Chhattisgarh,21.2787,81.8661
+Goa,15.2993,74.1240
+Gujarat,22.2587,71.1924
+Haryana,29.0588,76.0856
+Himachal Pradesh,31.1048,77.1734
+Jharkhand,23.6102,85.2799
+Karnataka,15.3173,75.7139
+Kerala,10.8505,76.2711
+Madhya Pradesh,22.9734,78.6569
+Maharashtra,19.7515,75.7139
+Manipur,24.6637,93.9063
+Meghalaya,25.4670,91.3662
+Mizoram,23.1645,92.9376
+Nagaland,26.1584,94.5624
+Odisha,20.9517,85.0985
+Punjab,31.1471,75.3412
+Rajasthan,27.0238,74.2179
+Sikkim,27.5330,88.5122
+Tamil Nadu,11.1271,78.6569
+Telangana,18.1124,79.0193
+Tripura,23.9408,91.9882
+Uttar Pradesh,26.8467,80.9462
+Uttarakhand,30.0668,79.0193
+West Bengal,22.9868,87.8550
+Andaman and Nicobar Islands,11.7401,92.6586
+Chandigarh,30.7333,76.7794
+Dadra and Nagar Haveli and Daman and Diu,20.1809,73.0169
+Delhi,28.7041,77.1025
+Jammu and Kashmir,33.7782,76.5762
+Ladakh,34.1526,77.5770
+Lakshadshadweep,10.5667,72.6417
+Puducherry,11.9416,79.8083`;
+
+            try {
+                // Parse CSV data, skipping header row
+                statesData = csvData.trim().split('\n').slice(1).map(line => {
+                    const [state, lat, lon] = line.split(',');
+                    return { state, lat: parseFloat(lat), lon: parseFloat(lon) };
+                }).filter(item => item.state && !isNaN(item.lat) && !isNaN(item.lon)); // Ensure data is valid
+
+                // Populate dropdown
+                statesData.forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.state;
+                    option.textContent = item.state;
+                    stateSelect.appendChild(option);
+                });
+
+            } catch(error) {
+                console.error('Error parsing state data:', error);
+                updateMessage('Could not load state data. The data format might be incorrect.', 'error');
+            }
+        }
+
+
+        getAqiBtn.addEventListener('click', () => {
+            const selectedState = stateSelect.value;
+            if (!selectedState) {
+                updateMessage('Please select a state from the dropdown menu.', 'error');
+                return;
+            }
+
+            const stateInfo = statesData.find(s => s.state === selectedState);
+            if (stateInfo) {
+                updateMessage('<div class="loader mx-auto"></div><p class="mt-2">Generating sample data...</p>');
+                
+                // We already have the location name, so we can set it directly
+                document.getElementById('location-name').textContent = `Sample Data for ${stateInfo.state}, IN`;
+                
+                // Simulate a short delay to show the loader, then display mock data
+                setTimeout(() => {
+                    displayMockAQI(stateInfo.state);
+                }, 1000);
+
+            } else {
+                 updateMessage('Could not find location data for the selected state.', 'error');
+            }
+        });
+
+        function displayMockAQI(stateName) {
+            // Create more realistic mock data based on general pollution levels in Indian states.
+            const typicalAqiRanges = {
+                'Delhi': [4, 5], 'Haryana': [3, 5], 'Uttar Pradesh': [3, 5], 'Bihar': [3, 4],
+                'Punjab': [3, 4], 'Rajasthan': [3, 4], 'West Bengal': [3, 4], 'Jharkhand': [2, 4],
+                'Maharashtra': [2, 4], 'Gujarat': [2, 3], 'Madhya Pradesh': [2, 3], 'Andhra Pradesh': [2, 3],
+                'Telangana': [2, 3], 'Karnataka': [2, 3], 'Tamil Nadu': [2, 3], 'Odisha': [2, 3],
+                'Chhattisgarh': [2, 3], 'Goa': [1, 2], 'Kerala': [1, 2], 'Himachal Pradesh': [1, 2],
+                'Uttarakhand': [1, 2], 'Jammu and Kashmir': [1, 2], 'Sikkim': [1, 1], 'Arunachal Pradesh': [1, 1],
+                'Nagaland': [1, 1], 'Manipur': [1, 1], 'Mizoram': [1, 1], 'Tripura': [1, 2],
+                'Meghalaya': [1, 1], 'Assam': [1, 2], 'Ladakh': [1, 2], 'default': [2, 3]
+            };
+            
+            const range = typicalAqiRanges[stateName] || typicalAqiRanges['default'];
+            const aqi = Math.floor(Math.random() * (range[1] - range[0] + 1)) + range[0];
+
+            // Generate pollutant values that correspond to the AQI level
+            const generatePollutant = (base, range) => (Math.random() * range + base);
+            
+            let components;
+            switch(aqi) {
+                case 1: // Good
+                    components = { co: generatePollutant(200, 100), no: generatePollutant(1, 5), no2: generatePollutant(5, 10), o3: generatePollutant(20, 30), so2: generatePollutant(1, 5), pm2_5: generatePollutant(5, 10), pm10: generatePollutant(10, 25), nh3: generatePollutant(1, 5) };
+                    break;
+                case 2: // Fair
+                    components = { co: generatePollutant(400, 200), no: generatePollutant(5, 10), no2: generatePollutant(10, 25), o3: generatePollutant(40, 60), so2: generatePollutant(5, 10), pm2_5: generatePollutant(15, 30), pm10: generatePollutant(30, 60), nh3: generatePollutant(5, 10) };
+                    break;
+                case 3: // Moderate
+                    components = { co: generatePollutant(800, 400), no: generatePollutant(10, 15), no2: generatePollutant(25, 40), o3: generatePollutant(60, 100), so2: generatePollutant(10, 20), pm2_5: generatePollutant(30, 60), pm10: generatePollutant(60, 120), nh3: generatePollutant(10, 15) };
+                    break;
+                case 4: // Poor
+                    components = { co: generatePollutant(1200, 800), no: generatePollutant(15, 20), no2: generatePollutant(40, 80), o3: generatePollutant(100, 150), so2: generatePollutant(20, 30), pm2_5: generatePollutant(60, 120), pm10: generatePollutant(120, 250), nh3: generatePollutant(15, 20) };
+                    break;
+                case 5: // Very Poor
+                    components = { co: generatePollutant(2000, 1000), no: generatePollutant(20, 30), no2: generatePollutant(80, 150), o3: generatePollutant(150, 250), so2: generatePollutant(30, 50), pm2_5: generatePollutant(120, 250), pm10: generatePollutant(250, 400), nh3: generatePollutant(20, 30) };
+                    break;
+                default:
+                     components = { co: 0, no: 0, no2: 0, o3: 0, so2: 0, pm2_5: 0, pm10: 0, nh3: 0 };
+            }
+
+            const { level, colorClass, textColorClass } = getAqiInfo(aqi);
+
+            const aqiValueEl = document.getElementById('aqi-value');
+            const aqiLevelEl = document.getElementById('aqi-level');
+            const pollutantDetailsEl = document.getElementById('pollutant-details');
+
+            aqiValueEl.textContent = aqi;
+            aqiLevelEl.textContent = level;
+            aqiLevelEl.className = `text-2xl font-medium px-4 py-1 rounded-full inline-block ${colorClass} ${textColorClass}`;
+            
+            pollutantDetailsEl.innerHTML = `
+                <div class="text-left"><span class="font-semibold text-gray-400">CO:</span> ${components.co.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">NO:</span> ${components.no.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">NO₂:</span> ${components.no2.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">O₃:</span> ${components.o3.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">SO₂:</span> ${components.so2.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">PM2.5:</span> ${components.pm2_5.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">PM10:</span> ${components.pm10.toFixed(2)}</div>
+                <div class="text-left"><span class="font-semibold text-gray-400">NH₃:</span> ${components.nh3.toFixed(2)}</div>
+            `;
+            
+            messageDisplay.classList.add('hidden');
+            aqiResultDiv.classList.remove('hidden');
+        }
+        
+        function getAqiInfo(aqi) {
+            switch (aqi) {
+                case 1:
+                    return { level: 'Good', colorClass: 'bg-green-500', textColorClass: 'text-white' };
+                case 2:
+                    return { level: 'Fair', colorClass: 'bg-yellow-500', textColorClass: 'text-gray-900' };
+                case 3:
+                    return { level: 'Moderate', colorClass: 'bg-orange-500', textColorClass: 'text-white' };
+                case 4:
+                    return { level: 'Poor', colorClass: 'bg-red-500', textColorClass: 'text-white' };
+                case 5:
+                    return { level: 'Very Poor', colorClass: 'bg-purple-700', textColorClass: 'text-white' };
+                default:
+                    return { level: 'Unknown', colorClass: 'bg-gray-500', textColorClass: 'text-white' };
+            }
+        }
+
+        function updateMessage(html, type = 'info') {
+            aqiResultDiv.classList.add('hidden');
+            messageDisplay.classList.remove('hidden');
+            
+            if (type === 'error') {
+                messageDisplay.innerHTML = `<p class="text-red-400">${html}</p>`;
+            } else {
+                messageDisplay.innerHTML = html;
+            }
+        }
+    </script>
+</body>
+</html>
+

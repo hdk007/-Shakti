@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कृषिShakti | Agricultural Soil Type Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1492944548512-5a2187515e40?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Custom styles for backdrop blur and better readability */
+        .backdrop-blur-custom {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .lgo{
+            height: 100px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+   <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand Name -->
+                <div class="flex-shrink-0">
+                     <a href="#" class="flex items-center space-x-2">
+                        <!-- <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg> -->
+                        <img src="lgo-ss.png" alt="" class="lgo">
+                        <!-- <span class="text-2xl font-bold text-gray-800">कृषिShakti</span> -->
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">About</a>
+                    <a href="#advice" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Advice</a>
+                    <!-- Services Dropdown -->
+                    <div class="relative">
+                        <button id="desktop-dropdown-button" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium flex items-center">
+                            <span>Services</span>
+                            <svg class="ml-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="desktop-dropdown-menu" class="dropdown-menu absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 opacity-0 transform scale-95 origin-top-right hidden">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="cure.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Cure Appointment</a>
+                                <a href="soil.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Soil Check</a>
+                                <a href="water.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Water Type</a>
+                                <a href="weather.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Weather Prediction</a>
+                                <a href="aqi.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">AQI Levels</a>
+                                <a href="pom.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900" role="menuitem">Price of Material</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-base font-medium">Contact Us</a>
+                </div>
+
+                <!-- Hamburger Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed. -->
+                        <svg id="hamburger-open" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <!-- Icon when menu is open. -->
+                        <svg id="hamburger-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <div class="w-full max-w-4xl mx-auto p-4">
+        <div class="bg-white/70 backdrop-blur-custom border border-green-800/20 shadow-2xl rounded-2xl p-6 md:p-10">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-3 mb-2">
+                    <!-- SVG Icon for agriculture theme -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-800" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6 7.502 6 9.5c0 1.998.512 3.77 1.244 4.179.732.409 1.48.803 2.158.803.678 0 1.426-.394 2.158-.803C12.488 13.27 13 11.498 13 9.5c0-1.998-.512-3.77-1.244-4.179a6.006 6.006 0 011.912 2.706C13.93 9.113 14 10.292 14 11.5c0 2.417-.932 4.6-2.5 6.136-1.568 1.536-3.432 2.364-5.5 2.364-2.068 0-3.932-.828-5.5-2.364C-1.068 16.1 0 13.917 0 11.5c0-1.208.07-2.387.432-3.473z" clip-rule="evenodd" />
+                    </svg>
+                    <h1 class="text-3xl md:text-4xl font-bold text-green-900">Soil Type Finder</h1>
+                </div>
+                <p class="text-gray-600">Enter a state in India to discover its primary soil classification.</p>
+            </div>
+
+            <!-- Input and Search Section -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                <input type="text" id="regionInput" placeholder="E.g., Punjab, Maharashtra, Kerala..." class="flex-grow w-full px-4 py-3 text-gray-700 bg-white/80 border border-green-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-600 transition duration-300">
+                <button id="findButton" class="w-full sm:w-auto px-6 py-3 bg-green-700 text-white font-bold rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 transition-transform transform hover:scale-105">Find Soil Type</button>
+            </div>
+
+            <!-- Result Display Section -->
+            <div id="result" class="bg-green-50 border-l-4 border-green-600 p-6 rounded-lg shadow-md min-h-[100px] flex items-center justify-center text-center transition-all duration-500">
+                <p class="text-gray-500">Your result will be displayed here.</p>
+            </div>
+
+            <!-- Data Table Section -->
+            <div class="mt-10">
+                <h2 class="text-xl font-semibold text-center text-green-800 mb-4">Available State Data</h2>
+                <div class="table-container border border-gray-200 rounded-lg shadow-sm">
+                    <table class="w-full text-sm text-left text-gray-700">
+                        <thead class="text-xs text-green-800 uppercase bg-green-100 sticky top-0">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">State</th>
+                                <th scope="col" class="px-6 py-3">Primary Soil Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="soilTableBody" class="bg-white">
+                            <!-- Table rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- DATA SOURCE ---
+        // This CSV data is embedded directly into the script.
+        // In a real-world scenario, this might be fetched from a server API.
+        const soilDataCSV = `State,Soil_Type
+Andhra Pradesh,"Red, Black, and Laterite Soils"
+Arunachal Pradesh,"Red Loamy and Mountain Soils"
+Assam,"Alluvial, Forest, and Mountain Soils"
+Bihar,"Alluvial Soil"
+Chhattisgarh,"Red and Yellow Soils"
+Goa,"Laterite and Red Soils"
+Gujarat,"Black and Alluvial Soils"
+Haryana,"Alluvial Soil"
+Himachal Pradesh,"Mountain and Forest Soils"
+Jharkhand,"Red and Laterite Soils"
+Karnataka,"Red, Laterite, and Black Soils"
+Kerala,"Laterite and Alluvial Soils"
+Madhya Pradesh,"Black and Red Soils"
+Maharashtra,"Black Soil (Regur)"
+Manipur,"Red and Mountain Soils"
+Meghalaya,"Laterite and Red Loamy Soils"
+Mizoram,"Red and Yellow Soils"
+Nagaland,"Mountain and Forest Soils"
+Odisha,"Red, Laterite, and Alluvial Soils"
+Punjab,"Alluvial Soil"
+Rajasthan,"Desert (Arid) and Alluvial Soils"
+Sikkim,"Mountain and Forest Soils"
+Tamil Nadu,"Red, Laterite, and Black Soils"
+Telangana,"Red and Black Soils"
+Tripura,"Red and Yellow Soils"
+Uttar Pradesh,"Alluvial Soil"
+Uttarakhand,"Mountain and Forest Soils"
+West Bengal,"Alluvial and Red Soils"`;
+
+        // --- ELEMENTS ---
+        const regionInput = document.getElementById('regionInput');
+        const findButton = document.getElementById('findButton');
+        const resultDiv = document.getElementById('result');
+        const soilTableBody = document.getElementById('soilTableBody');
+
+        // --- FUNCTIONS ---
+        
+        /**
+         * Parses a CSV string into an array of objects.
+         * @param {string} csvString The CSV data as a string.
+         * @returns {Array<Object>} An array of objects representing the parsed data.
+         */
+        function parseCSV(csvString) {
+            const lines = csvString.trim().split('\n');
+            const headers = lines[0].split(',').map(header => header.trim());
+            const data = [];
+            for (let i = 1; i < lines.length; i++) {
+                const values = lines[i].split(',').map(value => value.trim().replace(/"/g, ''));
+                let entry = {};
+                headers.forEach((header, index) => {
+                    entry[header] = values[index];
+                });
+                data.push(entry);
+            }
+            return data;
+        }
+
+        const soilData = parseCSV(soilDataCSV);
+
+        /**
+         * Populates the HTML table with soil data.
+         */
+        function displayTableData() {
+            soilTableBody.innerHTML = ''; // Clear existing data
+            soilData.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-green-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-medium text-gray-900">${item.State}</td>
+                    <td class="px-6 py-4">${item.Soil_Type}</td>
+                `;
+                soilTableBody.appendChild(row);
+            });
+        }
+
+        /**
+         * Finds and displays the soil type for the entered region.
+         */
+        function findSoilType() {
+            const query = regionInput.value.trim().toLowerCase();
+
+            if (!query) {
+                displayResult('Please enter a state name.', 'error');
+                return;
+            }
+
+            const result = soilData.find(item => item.State.toLowerCase() === query);
+            
+            if (result) {
+                const resultHTML = `
+                    <div class="w-full">
+                        <h3 class="text-lg font-semibold text-gray-800">${result.State}</h3>
+                        <p class="text-2xl font-bold text-green-800 mt-1">${result.Soil_Type}</p>
+                    </div>
+                `;
+                displayResult(resultHTML, 'success');
+            } else {
+                const notFoundHTML = `
+                    <div class="w-full">
+                        <h3 class="text-lg font-semibold text-gray-800">Not Found</h3>
+                        <p class="text-md text-red-600 mt-1">Could not find soil data for "${regionInput.value}". Please check the spelling or refer to the table below.</p>
+                    </div>
+                `;
+                displayResult(notFoundHTML, 'error');
+            }
+        }
+        
+        /**
+         * Displays a message or HTML content in the result div with appropriate styling.
+         * @param {string} content The HTML or text content to display.
+         * @param {string} type The type of result ('success', 'error', 'default').
+         */
+        function displayResult(content, type) {
+            resultDiv.innerHTML = content;
+            resultDiv.classList.remove('bg-green-50', 'border-green-600', 'bg-red-50', 'border-red-600');
+            
+            switch (type) {
+                case 'success':
+                    resultDiv.classList.add('bg-green-50', 'border-green-600');
+                    break;
+                case 'error':
+                     resultDiv.classList.add('bg-red-50', 'border-red-600');
+                    break;
+                default:
+                    // Default styles are already set
+                    break;
+            }
+        }
+
+
+        // --- EVENT LISTENERS ---
+        findButton.addEventListener('click', findSoilType);
+        
+        // Allow pressing "Enter" to trigger the search
+        regionInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                findSoilType();
+            }
+        });
+        
+        // --- INITIALIZATION ---
+        // Populate the data table when the page loads
+        window.onload = () => {
+            displayTableData();
+        };
+
+    </script>
+
+</body>
+</html>
+
